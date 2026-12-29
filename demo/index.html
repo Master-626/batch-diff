@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+  <title>Batch comparison · batch-diff</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="engine.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 3.5 5.5V11c0 5.2 3.9 8.7 8.5 11 4.6-2.3 8.5-5.8 8.5-11V5.5Z"/><path d="m8.5 12 2.5 2.5 5-5"/></symbol>
+    <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.5 2.6c-1 .6-1.5 1-1.5 2.4m0 3h.01"/></symbol>
+    <symbol id="flask" viewBox="0 0 24 24"><path d="M9 3h6m-5 0v6L4 19a1.4 1.4 0 0 0 1.3 2h13.4a1.4 1.4 0 0 0 1.3-2L14 9V3M8 13h8"/></symbol>
+    <symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="folder" viewBox="0 0 24 24"><path d="M3 18V6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v2M3 18l2-6a1.5 1.5 0 0 1 1.5-1H21a1 1 0 0 1 1 1.4l-2 6A2 2 0 0 1 18 20H5a2 2 0 0 1-2-2Z"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M12 20V4m-6 6 6-6 6 6"/></symbol>
+    <symbol id="sliders" viewBox="0 0 24 24"><path d="M3 7h4m5 0h9M3 17h9m5 0h4"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 4q0-1 1-.5L20 12 7 20.5q-1 .5-1-.5Z" fill="currentColor"/></symbol>
+    <symbol id="icon-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.25"/><path d="m8 12 2.5 2.5L16 9"/></symbol>
+    <symbol id="icon-shift" viewBox="0 0 24 24"><path d="m2 17 7-7 4 4 8-8m-6 0h6v6"/></symbol>
+    <symbol id="icon-blocked" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.25"/><path d="M5.5 5.5 18.5 18.5"/></symbol>
+    <symbol id="missing" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.25" stroke-dasharray="3.85 3.415"/><path d="M9 12h6"/></symbol>
+    <symbol id="duplicate" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M4.5 16A2 2 0 0 1 3 14V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 1.5"/></symbol>
+    <symbol id="conflict" viewBox="0 0 24 24"><path d="M10.5 4.5 2.3 18a1.75 1.75 0 0 0 1.5 2.7h16.4a1.75 1.75 0 0 0 1.5-2.7L13.5 4.5a1.75 1.75 0 0 0-3 0ZM12 10v4m0 3h.01"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="x" viewBox="0 0 24 24"><path d="M6 6 18 18M18 6 6 18"/></symbol>
+  </svg>
+
+  <header>
+    <div class="wrap line">
+      <div class="brand">
+        <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+          <path fill="#2956e5" d="M2 18 11 4h19l-5 8H15L7 24H2z"/>
+          <path fill="#6593ff" d="m32 16-9 14H4l5-8h10l8-12h5z"/>
+          <path fill="#2956e5" d="m9 22-5 8h13l5-8Z"/>
+        </svg>batch-diff
+      </div>
+      <div class="actions">
+        <span class="privacy"><svg class="icon"><use href="#shield"/></svg>Local only</span>
+        <button id="guide-button" class="link"><svg class="icon"><use href="#help"/></svg>How it works</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="line heading">
+      <div class="title"><h1>Batch comparison</h1><span id="sample-label">Sample data</span></div>
+      <div class="actions">
+        <button id="load-sample"><svg class="icon"><use href="#flask"/></svg>Load sample</button>
+        <button id="download" disabled><svg class="icon"><use href="#icon-download"/></svg>Download JSON</button>
+      </div>
+    </div>
+    <noscript>Enable JavaScript to compare files in this browser.</noscript>
+
+    <section class="panel" aria-label="Comparison inputs">
+      <div class="inputs">
+        <label class="picker">
+          <input type="file" id="baseline" accept=".csv,text/csv" aria-label="Choose baseline CSV">
+          <span class="letter">A</span>
+          <span class="file-info">Baseline<span class="filename"><b id="baseline-name"></b><span id="baseline-count"></span></span></span>
+          <svg class="icon"><use href="#folder"/></svg>
+        </label>
+        <svg class="icon to"><use href="#arrow"/></svg>
+        <label class="picker">
+          <input type="file" id="candidate" accept=".csv,text/csv" aria-label="Choose candidate CSV">
+          <span class="letter b">B</span>
+          <span class="file-info">Candidate<span class="filename"><b id="candidate-name"></b><span id="candidate-count"></span></span></span>
+          <svg class="icon"><use href="#folder"/></svg>
+        </label>
+        <div class="actions">
+          <button id="toggle-rules" aria-expanded="false" aria-controls="rules-panel">
+            <svg class="icon"><use href="#sliders"/></svg>Tolerances<svg class="icon caret"><use href="#down"/></svg>
+          </button>
+          <button class="primary" id="run"><svg class="icon"><use href="#play"/></svg>Run comparison</button>
+        </div>
+      </div>
+
+      <div id="rules-panel" hidden>
+        <div class="line">
+          <h2>Tolerances</h2>
+          <div class="actions">
+            <span id="rules-name"></span>
+            <label class="button">
+              <input type="file" id="rules" accept=".json,application/json" aria-label="Choose rules JSON">
+              <svg class="icon"><use href="#folder"/></svg>Load rules JSON
+            </label>
+            <button class="link" id="reset">Reset defaults</button>
+          </div>
+        </div>
+        <p>Enter the relative tolerance as a fraction and absolute tolerances in the units shown. A shift exceeds both limits.</p>
+        <div id="tolerances"><label>Relative<input id="rel_tol" type="text" autocomplete="off" spellcheck="false"></label></div>
+      </div>
+    </section>
+
+    <p class="panel" id="notice" role="status" hidden></p>
+    <div id="results" hidden>
+      <section class="summary" aria-label="Key summary">
+        <div class="stat panel">
+          <div class="ring" aria-hidden="true"></div>
+          <div><h2>Keys compared</h2><strong id="keys"></strong></div>
+        </div>
+        <div class="stat panel">
+          <span class="mark ok"><svg class="icon"><use href="#icon-ok"/></svg></span>
+          <div><h2>OK</h2><strong id="ok"></strong><span class="changed"><span id="ok_changed"></span> changed</span></div>
+        </div>
+        <div class="stat panel">
+          <span class="mark shift"><svg class="icon"><use href="#icon-shift"/></svg></span>
+          <div><h2>Shift</h2><strong id="shift"></strong></div>
+        </div>
+        <div class="stat panel">
+          <span class="mark blocked"><svg class="icon"><use href="#icon-blocked"/></svg></span>
+          <div><h2>Blocked</h2><strong id="blocked"></strong></div>
+        </div>
+      </section>
+      <section class="panel findings" aria-labelledby="table-title">
+        <div class="line">
+          <h2 id="table-title">Findings <span id="findings"></span></h2>
+          <label class="search"><svg class="icon"><use href="#search"/></svg>
+            <input id="query" aria-label="Search device or test item" type="search" placeholder="Device or test item" autocomplete="off" spellcheck="false">
+          </label>
+        </div>
+        <div id="filters" role="group" aria-label="Filter by finding type"></div>
+        <div class="table-wrap">
+          <table aria-labelledby="table-title">
+            <thead><tr>
+              <th scope="col" aria-sort="ascending"><button data-sort="device_id">Device ID<svg class="icon"><use href="#arrow"/></svg></button></th>
+              <th scope="col"><button data-sort="test_item">Test item<svg class="icon"><use href="#arrow"/></svg></button></th>
+              <th scope="col"><button data-sort="code">Finding<svg class="icon"><use href="#arrow"/></svg></button></th>
+              <th scope="col">Baseline (A)</th><th scope="col">Candidate (B)</th>
+              <th scope="col">Delta</th><th scope="col">Threshold</th><th aria-label="Inspect"></th>
+            </tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <p id="empty" hidden></p>
+        <div class="line table-footer">
+          <span id="shown" aria-live="polite"></span>
+          <button id="clear" class="link" hidden>Clear filters</button>
+          <span class="actions" id="pages" hidden><button id="prev">Previous</button><button id="next">Next</button></span>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="details" aria-labelledby="detail-title">
+    <div class="line"><h2 id="detail-title">Source rows</h2><button class="close" aria-label="Close"><svg class="icon"><use href="#x"/></svg></button></div>
+    <div id="decision"></div>
+    <div id="sources"></div>
+  </dialog>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <div class="line"><h2 id="guide-title">How it works</h2><button class="close" aria-label="Close"><svg class="icon"><use href="#x"/></svg></button></div>
+    <h3>Choose two CSV files</h3>
+    <p>Click the baseline and candidate file boxes, then run the comparison. Files stay in this tab. Load sample restores the synthetic pair and default tolerances.</p>
+    <p>Use UTF-8 and a comma-separated header with <code>device_id</code>, <code>test_item</code>, <code>value</code> and <code>unit</code>. Named extra columns are ignored. Items and units are case-sensitive.</p>
+    <dl id="unit-list"></dl>
+    <h3>Review the findings</h3>
+    <p>Each device ID and test item forms a key. Missing rows, duplicates and unit conflicts block comparison. A key can have several findings. Select a row to inspect the original evidence.</p>
+    <p>For a valid pair, delta is candidate minus baseline in the first unit listed. A shift occurs when the magnitude of the delta exceeds the larger of the absolute tolerance and the relative fraction times the baseline magnitude.</p>
+    <p>Check that test conditions match. The default tolerances are illustrative. A shift alone does not establish device failure.</p>
+  </dialog>
+</body>
+</html>

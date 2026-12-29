@@ -1,0 +1,11 @@
+{
+  "version": "1",
+  "rel_tol": "0.05",
+  "abs_tol": {
+    "voltage": "0.05",
+    "current": "0.001",
+    "resistance": "1",
+    "time": "0.001",
+    "frequency": "1"
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "summary": {
+    "keys": 8,
+    "ok": 2,
+    "ok_changed": 1,
+    "shift": 2,
+    "blocked": 4,
+    "findings": 7,
+    "by_code": {
+      "missing_in_baseline": 1,
+      "missing_in_candidate": 1,
+      "duplicate_in_baseline": 1,
+      "duplicate_in_candidate": 1,
+      "unit_conflict": 1,
+      "value_shift": 2
+    }
+  },
+  "findings": [
+    {
+      "device_id": "007", "test_item": "current", "canonical_unit": "A",
+      "status": "SHIFT", "code": "value_shift", "severity": "warning",
+      "delta": "-0.002", "threshold": "0.001",
+      "baseline": [
+        {
+          "file": "baseline.csv", "line": 3, "raw_device_id": "007", "raw_test_item": "current",
+          "raw_value": "10", "raw_unit": "mA", "normalized_value": "0.01", "unit_error": null
+        }
+      ],
+      "candidate": [
+        {
+          "file": "candidate.csv", "line": 4, "raw_device_id": "007", "raw_test_item": "current",
+          "raw_value": "8", "raw_unit": "mA", "normalized_value": "0.008", "unit_error": null
+        }
+      ]
+    },
+    {
+      "device_id": "008", "test_item": "voltage", "canonical_unit": "V",
+      "status": "SHIFT", "code": "value_shift", "severity": "warning",
+      "delta": "0.0501", "threshold": "0.05",
+      "baseline": [
+        {
+          "file": "baseline.csv", "line": 4, "raw_device_id": "008", "raw_test_item": "voltage",
+          "raw_value": "0", "raw_unit": "V", "normalized_value": "0", "unit_error": null
+        }
+      ],
+      "candidate": [
+        {
+          "file": "candidate.csv", "line": 5, "raw_device_id": "008", "raw_test_item": "voltage",
+          "raw_value": "50.1", "raw_unit": "mV", "normalized_value": "0.0501", "unit_error": null
+        }
+      ]
+    },
+    {
+      "device_id": "009", "test_item": "resistance", "canonical_unit": "ohm",
+      "status": "BLOCKED", "code": "missing_in_candidate", "severity": "error",
+      "delta": null, "threshold": null,
+      "baseline": [
+        {
+          "file": "baseline.csv", "line": 5, "raw_device_id": "009", "raw_test_item": "resistance",
+          "raw_value": "1", "raw_unit": "kohm", "normalized_value": "1000", "unit_error": null
+        }
+      ],
+      "candidate": []
+    },
+    {
+      "device_id": "010", "test_item": "time", "canonical_unit": "s",
+      "status": "BLOCKED", "code": "duplicate_in_baseline", "severity": "error",
+      "delta": null, "threshold": null,
+      "baseline": [
+        {
+          "file": "baseline.csv", "line": 6, "raw_device_id": "010", "raw_test_item": "time",
+          "raw_value": "1", "raw_unit": "ms", "normalized_value": "0.001", "unit_error": null
+        },
+        {
+          "file": "baseline.csv", "line": 7, "raw_device_id": "010", "raw_test_item": "time",
+          "raw_value": "1", "raw_unit": "ms", "normalized_value": "0.001", "unit_error": null
+        }
+      ],
+      "candidate": [
+        {
+          "file": "candidate.csv", "line": 6, "raw_device_id": "010", "raw_test_item": "time",
+          "raw_value": "1", "raw_unit": "ms", "normalized_value": "0.001", "unit_error": null
+        },
+        {
+          "file": "candidate.csv", "line": 7, "raw_device_id": "010", "raw_test_item": "time",
+          "raw_value": "2", "raw_unit": "ms", "normalized_value": "0.002", "unit_error": null
+        }
+      ]
+    },
+    {
+      "device_id": "010", "test_item": "time", "canonical_unit": "s",
+      "status": "BLOCKED", "code": "duplicate_in_candidate", "severity": "error",
+      "delta": null, "threshold": null,
+      "baseline": [
+        {
+          "file": "baseline.csv", "line": 6, "raw_device_id": "010", "raw_test_item": "time",
+          "raw_value": "1", "raw_unit": "ms", "normalized_value": "0.001", "unit_error": null
+        },
+        {
+          "file": "baseline.csv", "line": 7, "raw_device_id": "010", "raw_test_item": "time",
+          "raw_value": "1", "raw_unit": "ms", "normalized_value": "0.001", "unit_error": null
+        }
+      ],
+      "candidate": [
+        {
+          "file": "candidate.csv", "line": 6, "raw_device_id": "010", "raw_test_item": "time",
+          "raw_value": "1", "raw_unit": "ms", "normalized_value": "0.001", "unit_error": null
+        },
+        {
+          "file": "candidate.csv", "line": 7, "raw_device_id": "010", "raw_test_item": "time",
+          "raw_value": "2", "raw_unit": "ms", "normalized_value": "0.002", "unit_error": null
+        }
+      ]
+    },
+    {
+      "device_id": "011", "test_item": "current", "canonical_unit": "A",
+      "status": "BLOCKED", "code": "unit_conflict", "severity": "error",
+      "delta": null, "threshold": null,
+      "baseline": [
+        {
+          "file": "baseline.csv", "line": 8, "raw_device_id": "011", "raw_test_item": "current",
+          "raw_value": "1", "raw_unit": "A", "normalized_value": "1", "unit_error": null
+        }
+      ],
+      "candidate": [
+        {
+          "file": "candidate.csv", "line": 8, "raw_device_id": "011", "raw_test_item": "current",
+          "raw_value": "1", "raw_unit": "V", "normalized_value": null, "unit_error": "incompatible"
+        }
+      ]
+    },
+    {
+      "device_id": "013", "test_item": "resistance", "canonical_unit": "ohm",
+      "status": "BLOCKED", "code": "missing_in_baseline", "severity": "error",
+      "delta": null, "threshold": null,
+      "baseline": [],
+      "candidate": [
+        {
+          "file": "candidate.csv", "line": 9, "raw_device_id": "013", "raw_test_item": "resistance",
+          "raw_value": "1", "raw_unit": "Mohm", "normalized_value": "1000000", "unit_error": null
+        }
+      ]
+    }
+  ]
+}

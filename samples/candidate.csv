@@ -1,0 +1,9 @@
+device_id,test_item,value,unit
+012,frequency,655000,Hz
+007,voltage,2100,mV
+007,current,8,mA
+008,voltage,50.1,mV
+010,time,1,ms
+010,time,2,ms
+011,current,1,V
+013,resistance,1,Mohm

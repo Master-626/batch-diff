@@ -1,0 +1,128 @@
+[
+  {
+    "name": "bom-multiline",
+    "baseline": "\ufeffunit, note ,device_id,value,test_item\r\nV,\"comma, \"\"quote\"\"\r\ncontinued\", 007 ,\" 1.00 \",voltage\r\nV,ok,\"设备|<x>\r\nD\",2,voltage",
+    "candidate": "device_id,test_item,value,unit\n007,voltage,1200,mV\n",
+    "exit": 1,
+    "codes": ["value_shift", "missing_in_candidate"]
+  },
+  {
+    "name": "blockers-and-units",
+    "baseline": "device_id,test_item,value,unit\nD2,voltage,1,V\nD2,voltage,1,V\nD2,voltage,2,A\nD10,current,3,µA\n",
+    "candidate": "device_id,test_item,value,unit\nD10,current,3,µA\nD3,time,12,\nD3,time,13,ms\n",
+    "exit": 1,
+    "codes": ["unit_conflict", "missing_in_candidate", "duplicate_in_baseline", "unit_conflict", "missing_in_baseline", "duplicate_in_candidate", "unit_conflict"]
+  },
+  {
+    "name": "signed-boundaries",
+    "baseline": "device_id,test_item,value,unit\nA,voltage,-2,V\nB,voltage,-0,V\nC,voltage,-.02,V\nD,voltage,2,V\nE,voltage,-2,V\n",
+    "candidate": "device_id,test_item,value,unit\nE,voltage,-2.11,V\nC,voltage,.03,V\nB,voltage,.0501,V\nA,voltage,-2.10,V\nD,voltage,2.100000000000000000000000000001,V\n",
+    "exit": 1,
+    "codes": ["value_shift", "value_shift", "value_shift"]
+  },
+  {
+    "name": "custom-rules",
+    "baseline": "device_id,test_item,value,unit\nA,voltage,2,V\nB,voltage,0,V\n",
+    "candidate": "device_id,test_item,value,unit\nA,voltage,2.10,V\nB,voltage,1e-999,uV\n",
+    "rules": "{\"version\":\"1\",\"rel_tol\":\"0\",\"abs_tol\":{\"voltage\":\"0\",\"current\":\".001\",\"resistance\":\"1\",\"time\":\"1e-3\",\"frequency\":\"1\"}}",
+    "exit": 1,
+    "codes": ["value_shift", "value_shift"]
+  },
+  {
+    "name": "all-equal",
+    "baseline": "device_id,test_item,value,unit\rA,frequency,1,MHz\r",
+    "candidate": "device_id,test_item,value,unit\rA,frequency,1000,kHz\r",
+    "exit": 0,
+    "codes": []
+  },
+  {
+    "name": "broken-quote",
+    "baseline": "device_id,test_item,value,unit\n\"D\"x,voltage,1,V\n",
+    "candidate": "device_id,test_item,value,unit\nD,voltage,1,V\n",
+    "exit": 2
+  },
+  {
+    "name": "bad-reading",
+    "baseline": "device_id,test_item,value,unit\nD,voltage,1,V\n",
+    "candidate": "device_id,test_item,value,unit\nD,voltage,NaN,V\n",
+    "exit": 2
+  },
+  {
+    "name": "bad-rules",
+    "baseline": "device_id,test_item,value,unit\nD,voltage,1,V\n",
+    "candidate": "device_id,test_item,value,unit\nD,voltage,1,V\n",
+    "rules": "{\"version\":\"1\",\"rel_tol\":0}",
+    "exit": 2
+  },
+  {
+    "name": "scalar-order-raw-fields",
+    "baseline": "device_id,test_item,value,unit,extra\r\n\ud800\udc00,current,-0,uA,ok\r\n\ue000,frequency,1.,Hz,ok\r\n\"  A,\"\"q\"\"\r\nD  \", time ,+.5, us ,ok\r\nD\"7,voltage,1,V,ok\r\nD\u0000A,resistance,2,ohm,ok",
+    "candidate": "device_id,test_item,value,unit",
+    "exit": 1,
+    "codes": ["missing_in_candidate", "missing_in_candidate", "missing_in_candidate", "missing_in_candidate", "missing_in_candidate"]
+  },
+  {
+    "name": "all-unit-scales",
+    "baseline": "device_id,test_item,value,unit\nA,voltage,1,V\nB,voltage,1,mV\nA,current,1,A\nB,current,1,mA\nA,time,1,s\nB,time,1,ms\nA,resistance,1,Mohm\nB,resistance,1,kohm\nA,frequency,1,MHz\nB,frequency,1,kHz\n",
+    "candidate": "unit,value,test_item,device_id\nuV,1e6,voltage,A\nuV,1000,voltage,B\nuA,1e6,current,A\nuA,1000,current,B\nus,1e6,time,A\nus,1000,time,B\nohm,1e6,resistance,A\nohm,1000,resistance,B\nHz,1e6,frequency,A\nHz,1000,frequency,B\n",
+    "exit": 0,
+    "codes": []
+  },
+  {
+    "name": "keys-and-prototype-names",
+    "baseline": "device_id,test_item,value,unit\r007,current,1,A\r7,current,1,A\r 007 ,voltage,1,V\rD,time,1,s\rd,time,1,s\r\u00a0D,time,1,s\r__proto__,voltage,1,constructor",
+    "candidate": "device_id,test_item,value,unit\r007,current,2,A\rD,time,1,s\r007,voltage,1,V\r__proto__,voltage,2,V",
+    "exit": 1,
+    "codes": ["value_shift", "missing_in_candidate", "unit_conflict", "missing_in_candidate", "missing_in_candidate"]
+  },
+  {
+    "name": "bad-quote-after-multiline",
+    "baseline": "device_id,test_item,value,unit\nD,current,1,mA",
+    "candidate": "device_id,test_item,value,unit\n\"d\nD\",time,2,ms\n\"D,time,1,s",
+    "exit": 2
+  },
+  {
+    "name": "blank-after-anomaly",
+    "baseline": "device_id,test_item,value,unit\nA,time,3,A\n\n",
+    "candidate": "device_id,test_item,value,unit\n",
+    "exit": 2
+  },
+  {
+    "name": "duplicate-header",
+    "baseline": "device_id,test_item,value,unit, unit \nD,time,1,ms,s",
+    "candidate": "device_id,test_item,value,unit\n",
+    "exit": 2
+  },
+  {
+    "name": "empty-comparison",
+    "baseline": "device_id,test_item,value,unit\n",
+    "candidate": "unit,value,device_id,test_item",
+    "exit": 2
+  },
+  {
+    "name": "padded-tolerance",
+    "baseline": "device_id,test_item,value,unit\nD,time,1,s",
+    "candidate": "device_id,test_item,value,unit\nD,time,2,s",
+    "rules": "{\"version\":\"1\",\"rel_tol\":\"0\",\"abs_tol\":{\"voltage\":\"0\",\"current\":\".001\",\"resistance\":\"1\",\"time\":\"1e-3 \",\"frequency\":\"1\"}}",
+    "exit": 2
+  },
+  {
+    "name": "mixed-line-endings-and-empty-final-field",
+    "baseline": "device_id,unit,value,test_item,comment\r\nD1,V,0,voltage,\"one\rtwo\nthree\r\nfour\"\nD2,s,0,time,",
+    "candidate": "device_id,test_item,value,unit\rD1,voltage,2,V\rD2,time,1,",
+    "exit": 1,
+    "codes": ["value_shift", "unit_conflict"]
+  },
+  {
+    "name": "short-row-after-anomaly",
+    "baseline": "device_id,test_item,value,unit,extra\nD,current,2,V,ok\nD,current,10,mA",
+    "candidate": "device_id,test_item,value,unit\n",
+    "exit": 2
+  },
+  {
+    "name": "second-bom-is-part-of-the-header",
+    "baseline": "\ufeff\ufeffdevice_id,test_item,value,unit\nD,current,10,mA",
+    "candidate": "device_id,test_item,value,unit\n",
+    "exit": 2
+  }
+]

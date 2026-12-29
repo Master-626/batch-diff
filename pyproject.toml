@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "batch-diff"
+version = "0.1.0"
+description = "Compare two CSV batches of device measurements with traceable findings."
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+batch-diff = "batch_diff.__main__:main"
+
+[tool.setuptools]
+packages = ["batch_diff"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+extend-select = ["I"]

@@ -4,7 +4,7 @@ Compare two CSV exports of device measurements locally. Rows can move and units 
 
 在本地对比两批设备测试 CSV。即使两次导出的顺序、单位不同，也能按设备和测试项对齐读数，区分**数值超差**与**数据无法直接比较**，并从每条发现回到两份文件的原始行。
 
-[Browser demo · 离线演示](demo/index.html) · [Sample data · 合成样例](samples/) · [Benchmark · 实测记录](benchmarks/benchmark.md) · [设计取舍](docs/design-notes.zh.md) · [面试问答](docs/interview-qa.zh.md) · [简历表述](docs/resume-bullet.zh.md)
+[Browser demo · 离线演示](demo/index.html) · [Live demo · 在线演示](https://master-626.github.io/batch-diff/demo/) · [Sample data · 合成样例](samples/) · [Benchmark · 实测记录](benchmarks/benchmark.md) · [设计取舍](docs/design-notes.zh.md) · [面试问答](docs/interview-qa.zh.md) · [简历表述](docs/resume-bullet.zh.md)
 
 ## Quick start · 快速开始
 
@@ -214,5 +214,11 @@ python3 samples/generate.py --seed 42 --out regenerated
 Both engines hold the batches in memory. The browser runs on the main thread, keeps selected files in the tab and makes no uploads. The CLI handles two CSVs and the listed units. It does not infer conditions, merge repeats or diagnose device failure. Check test conditions and select suitable tolerances before interpreting a shift.
 
 两端都在内存中分组。浏览器在主线程计算，选中的文件留在当前标签页，不会上传。工具只处理两份 CSV 和表内单位，不自动合并重复记录。请自行核对测试条件并设置合适的容差。超差表示需要复核，不能据此判定设备故障。
+
+## Related projects · 相关项目
+
+[lab-test-report-demo](https://github.com/Master-626/lab-test-report-demo) cleans CSV and Excel exports from test instruments, checks readings against specification limits and generates English and Chinese lab reports in Word, Excel and PDF formats.
+
+CSV / Excel 测试报告自动化：清洗仪器导出数据、按规格限判定并生成中英文 Word / Excel / PDF 实验报告。
 
 [MIT License · MIT 许可证](LICENSE)
